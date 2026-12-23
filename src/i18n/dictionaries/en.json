@@ -26,12 +26,12 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Live demos of what I have built at university, for clients and for fun.",
+    "intro": "Live demos of what I have built at university, for clients and as a hobby.",
     "kinds": {
       "university": "University",
       "product": "Product",
       "client": "Client",
-      "hobby": "For fun"
+      "hobby": "Hobby"
     },
     "all": "All",
     "filter": "Filter by type",

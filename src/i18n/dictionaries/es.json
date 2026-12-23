@@ -26,12 +26,12 @@
   },
   "projects": {
     "title": "Proyectos",
-    "intro": "Demos en vivo de lo que he construido en la universidad, para clientes y por gusto.",
+    "intro": "Demos en vivo de lo que he construido en la universidad, para clientes y como hobby.",
     "kinds": {
       "university": "Universidad",
       "product": "Producto",
       "client": "Cliente",
-      "hobby": "Por gusto"
+      "hobby": "Hobby"
     },
     "all": "Todos",
     "filter": "Filtrar por tipo",
