@@ -1,0 +1,25 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno (solo se versiona .env.example)
+.env
+.env*.local
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+.vscode/
+
+# Herramientas
+.vercel
+.claude/settings.local.json
+__pycache__/
+npm-debug.log*

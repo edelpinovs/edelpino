@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Professional template",
+    "description": "Project created from the professional template."
+  },
+  "home": {
+    "heading": "Professional template",
+    "intro": "Edit src/app/[lang]/page.tsx to get started.",
+    "slugLabel": "Project identifier"
+  }
+}

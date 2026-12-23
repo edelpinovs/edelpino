@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Plantilla profesional",
+    "description": "Proyecto creado desde la plantilla profesional."
+  },
+  "home": {
+    "heading": "Plantilla profesional",
+    "intro": "Edita src/app/[lang]/page.tsx para empezar.",
+    "slugLabel": "Identificador del proyecto"
+  }
+}

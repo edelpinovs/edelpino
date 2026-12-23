@@ -1,0 +1,16 @@
+name: Tarea
+description: Tarea técnica, de infraestructura, investigación o documentación
+title: "[Tarea] "
+labels: ["tipo:tarea"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes: { label: Objetivo }
+    validations: { required: true }
+  - type: textarea
+    id: terminado
+    attributes: { label: Terminado cuando, placeholder: "- [ ] " }
+    validations: { required: true }
+  - type: input
+    id: modulo
+    attributes: { label: Módulo }

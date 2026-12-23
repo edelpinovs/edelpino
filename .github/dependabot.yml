@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    labels: [dependencias]
+    commit-message: { prefix: ci }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    labels: [dependencias]
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      menores:
+        update-types: [minor, patch]
+    # Las versiones mayores (Next, React, TypeScript, ESLint...) cambian cómo se
+    # compila el proyecto: se hacen a mano, con su propio issue y rama.
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
