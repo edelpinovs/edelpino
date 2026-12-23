@@ -1,11 +1,102 @@
 {
   "meta": {
-    "title": "edelpino",
-    "description": "Proyecto creado desde la plantilla profesional."
+    "title": "Edel Pino González",
+    "description": "Ingeniero de software, líder técnico y DevOps en Guadalajara. Proyectos, demos, blog y contacto."
+  },
+  "nav": {
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "blog": "Blog",
+    "notes": "Notas",
+    "contact": "Contacto",
+    "language": "English",
+    "skip": "Saltar al contenido",
+    "menu": "Navegación principal"
   },
   "home": {
-    "heading": "edelpino",
-    "intro": "Edita src/app/[lang]/page.tsx para empezar.",
-    "slugLabel": "Identificador del proyecto"
+    "greeting": "Hola, soy",
+    "projectsCta": "Ver proyectos",
+    "contactCta": "Contactarme",
+    "cvCta": "Descargar CV (PDF)",
+    "featured": "Proyectos destacados",
+    "allProjects": "Todos los proyectos",
+    "latest": "Lo último del blog",
+    "allPosts": "Todo el blog"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "intro": "Demos en vivo de lo que he construido en la universidad, para clientes y por gusto.",
+    "kinds": {
+      "university": "Universidad",
+      "product": "Producto",
+      "client": "Cliente",
+      "hobby": "Por gusto"
+    },
+    "all": "Todos",
+    "filter": "Filtrar por tipo",
+    "demo": "Ver demo",
+    "code": "Ver código",
+    "privateCode": "Código privado",
+    "role": "Mi rol",
+    "status": "Estado",
+    "stack": "Tecnologías",
+    "screenshots": "Capturas",
+    "back": "Volver a proyectos",
+    "more": "Más proyectos",
+    "details": "Ver caso"
+  },
+  "experience": {
+    "title": "Experiencia",
+    "intro": "Más de 20 años entre dirección de TI, desarrollo, pruebas automatizadas y DevOps.",
+    "work": "Trayectoria",
+    "education": "Formación",
+    "certifications": "Certificaciones y actividades",
+    "skills": "Habilidades",
+    "languages": "Idiomas",
+    "cv": "Descargar CV (PDF)"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Artículos sobre desarrollo, DevOps, calidad e IA aplicada.",
+    "empty": "Pronto habrá artículos aquí.",
+    "minutes": "min de lectura",
+    "tags": "Etiquetas",
+    "tagTitle": "Artículos con la etiqueta",
+    "toc": "En este artículo",
+    "back": "Volver al blog",
+    "draft": "Borrador",
+    "rss": "RSS"
+  },
+  "notes": {
+    "title": "Notas",
+    "intro": "Notas cortas: comandos, errores resueltos y decisiones técnicas.",
+    "empty": "Pronto habrá notas aquí."
+  },
+  "contact": {
+    "title": "Contacto",
+    "intro": "Escríbeme por el formulario o encuéntrame en GitHub y LinkedIn.",
+    "name": "Nombre",
+    "email": "Correo",
+    "reason": "Motivo",
+    "reasons": {
+      "job": "Empleo",
+      "project": "Proyecto",
+      "other": "Otro"
+    },
+    "message": "Mensaje",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "Gracias, recibí tu mensaje. Te respondo pronto.",
+    "failed": "No se pudo enviar. Intenta de nuevo en un momento.",
+    "unavailable": "El formulario todavía no está activo. Mientras, encuéntrame en LinkedIn.",
+    "elsewhere": "También en",
+    "github": "GitHub",
+    "linkedinMexico": "LinkedIn",
+    "linkedinCuba": "LinkedIn (perfil anterior, Cuba)"
+  },
+  "footer": {
+    "rights": "Edel Pino González",
+    "source": "Código del sitio"
   }
 }
