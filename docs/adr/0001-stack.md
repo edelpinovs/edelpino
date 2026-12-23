@@ -1,7 +1,7 @@
 # ADR-0001 · Stack base
 
 - Estado: aceptada
-- Fecha: AAAA-MM-DD
+- Fecha: 2026-12-23
 - Issue:
 
 ## Contexto

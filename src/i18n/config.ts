@@ -1,5 +1,4 @@
-// Languages the app is served in. `npm run init` rewrites this file.
-// The first URL segment is always the locale: /es/..., /en/...
+// Languages the app is served in. The first URL segment is always the locale.
 export const locales = ["es", "en"] as const;
 export const defaultLocale: Locale = "es";
 

@@ -56,34 +56,3 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: npx commitlint --from "$BASE" --to "$HEAD" --verbose
-
-  # >>> template (npm run init removes this job)
-  template:
-    name: Plantilla ${{ matrix.lang }} (${{ matrix.locales }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { lang: es, locales: "es,en" }
-          - { lang: en, locales: "en,es" }
-          - { lang: es, locales: es }
-          - { lang: en, locales: en }
-    env:
-      HUSKY: "0"
-      NEXT_TELEMETRY_DISABLED: "1"
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run init -- --lang ${{ matrix.lang }} --locales ${{ matrix.locales }} --name demo-app
-      - run: npm run check
-      - name: Sin restos de la plantilla
-        run: |
-          test ! -e i18n && test ! -e tools/init.mjs
-          ! grep -q "template:start" README.md
-          ! grep -q ">>> template" .github/workflows/ci.yml
-  # <<< template

@@ -1,11 +1,102 @@
 {
   "meta": {
-    "title": "Professional template",
-    "description": "Project created from the professional template."
+    "title": "Edel Pino González",
+    "description": "Software engineer, tech lead and DevOps in Guadalajara. Projects, demos, blog and contact."
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "experience": "Experience",
+    "blog": "Blog",
+    "notes": "Notes",
+    "contact": "Contact",
+    "language": "Español",
+    "skip": "Skip to content",
+    "menu": "Main navigation"
   },
   "home": {
-    "heading": "Professional template",
-    "intro": "Edit src/app/[lang]/page.tsx to get started.",
-    "slugLabel": "Project identifier"
+    "greeting": "Hi, I'm",
+    "projectsCta": "See projects",
+    "contactCta": "Contact me",
+    "cvCta": "Download CV (PDF)",
+    "featured": "Featured projects",
+    "allProjects": "All projects",
+    "latest": "Latest from the blog",
+    "allPosts": "All posts"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Live demos of what I have built at university, for clients and for fun.",
+    "kinds": {
+      "university": "University",
+      "product": "Product",
+      "client": "Client",
+      "hobby": "For fun"
+    },
+    "all": "All",
+    "filter": "Filter by type",
+    "demo": "Live demo",
+    "code": "View code",
+    "privateCode": "Private code",
+    "role": "My role",
+    "status": "Status",
+    "stack": "Tech",
+    "screenshots": "Screenshots",
+    "back": "Back to projects",
+    "more": "More projects",
+    "details": "Case study"
+  },
+  "experience": {
+    "title": "Experience",
+    "intro": "More than 20 years across IT leadership, development, test automation and DevOps.",
+    "work": "Career",
+    "education": "Education",
+    "certifications": "Certifications and activities",
+    "skills": "Skills",
+    "languages": "Languages",
+    "cv": "Download CV (PDF)"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Articles on development, DevOps, quality and applied AI.",
+    "empty": "Articles are coming soon.",
+    "minutes": "min read",
+    "tags": "Tags",
+    "tagTitle": "Posts tagged",
+    "toc": "In this article",
+    "back": "Back to the blog",
+    "draft": "Draft",
+    "rss": "RSS"
+  },
+  "notes": {
+    "title": "Notes",
+    "intro": "Short notes: commands, fixed errors and technical decisions.",
+    "empty": "Notes are coming soon."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Write to me through the form or find me on GitHub and LinkedIn.",
+    "name": "Name",
+    "email": "Email",
+    "reason": "Reason",
+    "reasons": {
+      "job": "Job",
+      "project": "Project",
+      "other": "Other"
+    },
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Thanks, I got your message. I'll reply soon.",
+    "failed": "It could not be sent. Please try again in a moment.",
+    "unavailable": "The form is not active yet. Meanwhile, find me on LinkedIn.",
+    "elsewhere": "Also on",
+    "github": "GitHub",
+    "linkedinMexico": "LinkedIn",
+    "linkedinCuba": "LinkedIn (previous profile, Cuba)"
+  },
+  "footer": {
+    "rights": "Edel Pino González",
+    "source": "Site source"
   }
 }

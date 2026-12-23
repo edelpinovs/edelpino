@@ -1,8 +1,8 @@
 {
-  "name": "my-professional-template",
+  "name": "edelpino",
   "version": "0.1.0",
   "private": true,
-  "description": "Plantilla bilingüe (es/en) para proyectos nuevos: Next.js + TypeScript con lint, formato, pruebas, CI y Conventional Commits.",
+  "description": "Proyecto creado desde la plantilla profesional.",
   "engines": {
     "node": ">=22.12"
   },
@@ -18,13 +18,19 @@
     "test:watch": "node tools/test.mjs --watch",
     "test:coverage": "node tools/test.mjs --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
-    "init": "node tools/init.mjs",
     "prepare": "husky"
   },
   "dependencies": {
+    "github-slugger": "2.0.0",
+    "gray-matter": "4.0.3",
     "next": "16.5.3",
+    "next-mdx-remote": "6.0.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "rehype-pretty-code": "0.14.6",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1",
+    "shiki": "4.8.2"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
