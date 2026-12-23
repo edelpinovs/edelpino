@@ -1,30 +1,6 @@
-# MyProfessionalTemplate
+# edelpino
 
 Plantilla profesional: Next.js + TypeScript con lint, formato, pruebas, CI y Conventional Commits listos desde el primer commit. **Bilingüe:** cada proyecto nace en español o en inglés según el cliente y el mercado.
-
-<!-- template:start -->
-
-## Crear un proyecto desde la plantilla
-
-1. En GitHub: **Use this template → Create a new repository**.
-2. Clona el repo nuevo e instala: `npm install`.
-3. Elige idioma y nombre:
-
-   ```bash
-   npm run init -- --lang es --name mi-proyecto                 # todo en español, app en es y en
-   npm run init -- --lang en --name my-project                  # everything in English, app in en and es
-   npm run init -- --lang en --locales en --name my-project     # app only in English
-   ```
-
-   | Opción      | Qué hace                                                                                                                                                   |
-   | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `--lang`    | Idioma del proyecto: README, guías, plantillas de issue y PR, etiquetas, tablero y descripción de los commits. También es el idioma por defecto de la app. |
-   | `--locales` | Idiomas de la app (por defecto `es,en`). El primero es `--lang`.                                                                                           |
-   | `--name`    | Nombre del paquete y título de la app.                                                                                                                     |
-
-   El script deja solo el idioma elegido, borra la carpeta `i18n/` y se borra a sí mismo. Después: `npm run check`, el primer commit (`chore: inicia el proyecto`) y los [primeros pasos](#primeros-pasos).
-
-<!-- template:end -->
 
 ## Primeros pasos
 
