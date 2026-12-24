@@ -5,8 +5,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { slugsByLocale } from "@/lib/content";
+import { loadTheme } from "@/lib/pages";
 import { pageMetadata } from "@/lib/seo";
 import { author, siteUrl } from "@/lib/site";
+import { themeToCss } from "@/lib/theme";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -40,8 +42,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     blog: slugsByLocale("blog"),
     notes: slugsByLocale("notes"),
   };
+  // Colors, corners and font chosen in the editor (content/site/theme.json), if any.
+  const theme = loadTheme();
   return (
     <html lang={lang}>
+      <head>
+        {theme && (
+          // themeToCss only writes validated colors, numbers and font names.
+          <style dangerouslySetInnerHTML={{ __html: themeToCss(theme) }} />
+        )}
+      </head>
       <body>
         <SiteHeader lang={lang} nav={dict.nav} available={available} />
         <main id="content" className="container">

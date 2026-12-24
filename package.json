@@ -21,6 +21,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@puckeditor/core": "0.24.3",
     "github-slugger": "2.0.0",
     "gray-matter": "4.0.3",
     "next": "16.5.3",
