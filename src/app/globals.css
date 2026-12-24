@@ -186,7 +186,8 @@ main button {
   color: var(--accent);
 }
 
-main button:disabled {
+main button:disabled,
+.button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
@@ -543,4 +544,101 @@ main button:disabled {
 .editor-nav {
   display: inline-flex;
   margin-right: 0.75rem;
+}
+
+/* "Ask Edel" chat */
+.ask-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+}
+
+.ask-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100vh - 2rem));
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.25);
+}
+
+.ask-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ask-panel button.ask-close {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.2rem 0.6rem;
+  background: transparent;
+  color: var(--accent);
+}
+
+.ask-list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.ask-turn {
+  margin: 0 0 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+}
+
+.ask-turn.assistant {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.ask-turn.user {
+  margin-left: 2rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.ask-problem {
+  margin: 0 1rem;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.ask-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 0.25rem;
+}
+
+.ask-form textarea {
+  flex: 1;
+  resize: none;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.ask-privacy {
+  margin: 0;
+  padding: 0 1rem 0.75rem;
+  font-size: 0.75rem;
 }

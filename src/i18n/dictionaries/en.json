@@ -99,6 +99,18 @@
     "rights": "Edel Pino González",
     "source": "Site source"
   },
+  "assistant": {
+    "open": "Ask my assistant",
+    "title": "Edel's assistant",
+    "intro": "Hi, I'm Edel's assistant. Ask me about his experience, his projects or how to reach him.",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "thinking": "Typing…",
+    "error": "I couldn't answer right now. Try again or use the contact form.",
+    "limit": "You've reached the question limit for now. Try later or use the contact form.",
+    "privacy": "AI-generated answers (Google Gemini) based only on Edel's public profile. Don't share personal data.",
+    "close": "Close"
+  },
   "editor": {
     "title": "Site editor",
     "publish": "Publish",
