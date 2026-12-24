@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AskEdel } from "@/components/AskEdel";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { assistantEnabled } from "@/lib/assistant";
 import { slugsByLocale } from "@/lib/content";
 import { loadTheme } from "@/lib/pages";
 import { pageMetadata } from "@/lib/seo";
@@ -58,6 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {children}
         </main>
         <SiteFooter lang={lang} dict={dict} />
+        {assistantEnabled() && <AskEdel lang={lang} dict={dict.assistant} />}
       </body>
     </html>
   );

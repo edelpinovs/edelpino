@@ -99,6 +99,18 @@
     "rights": "Edel Pino González",
     "source": "Código del sitio"
   },
+  "assistant": {
+    "open": "Pregúntale a mi asistente",
+    "title": "Asistente de Edel",
+    "intro": "Hola, soy el asistente de Edel. Pregúntame por su experiencia, sus proyectos o cómo contactarlo.",
+    "placeholder": "Escribe tu pregunta",
+    "send": "Enviar",
+    "thinking": "Escribiendo…",
+    "error": "No pude responder ahora. Intenta de nuevo o usa el formulario de contacto.",
+    "limit": "Llegaste al límite de preguntas por ahora. Intenta más tarde o usa el formulario de contacto.",
+    "privacy": "Respuestas generadas con IA (Google Gemini) solo a partir del perfil público de Edel. No escribas datos personales.",
+    "close": "Cerrar"
+  },
   "editor": {
     "title": "Editor del sitio",
     "publish": "Publicar",
