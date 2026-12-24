@@ -7,7 +7,8 @@ import {
   parseAskRequest,
   RateLimiter,
 } from "@/lib/assistant";
-import { assistantPrompt, dailyLimiter } from "@/lib/knowledge";
+import { assistantContext, dailyLimiter } from "@/lib/knowledge";
+import { sanitizeAnswer } from "@/lib/rich-text";
 
 // "Ask Edel" chat: POST { lang, question, history } → { answer }.
 // Needs GEMINI_API_KEY on the server; without it this route answers 503 and the chat is hidden.
@@ -33,12 +34,13 @@ export async function POST(request: Request) {
   if (!perVisitor.take(visitor) || !dailyLimiter.take("all")) return error("limit", 429);
 
   try {
+    const { prompt, allowed } = assistantContext(ask.lang);
     const answer = await askGemini({
       apiKey,
       model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
-      body: geminiBody(assistantPrompt(ask.lang), ask.history, ask.question),
+      body: geminiBody(prompt, ask.history, ask.question),
     });
-    return Response.json({ answer });
+    return Response.json({ answer: sanitizeAnswer(answer, allowed) });
   } catch (e) {
     if (e instanceof AskError && e.code === "limit") return error("limit", 429);
     return error("failed", 502);

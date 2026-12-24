@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { RichText } from "./RichText";
 
 interface Turn {
   role: "user" | "assistant";
@@ -67,7 +68,7 @@ export function AskEdel({ lang, dict }: { lang: Locale; dict: Dictionary["assist
         <li className="ask-turn assistant">{dict.intro}</li>
         {turns.map((t, i) => (
           <li key={i} className={`ask-turn ${t.role}`}>
-            {t.text}
+            {t.role === "assistant" ? <RichText text={t.text} /> : t.text}
           </li>
         ))}
         {busy && <li className="ask-turn assistant muted">{dict.thinking}</li>}

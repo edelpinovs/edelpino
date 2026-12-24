@@ -1,7 +1,9 @@
 import { after } from "next/server";
 import { getDictionary } from "@/i18n/dictionaries";
 import { askGemini, AskError, geminiBody, limits, RateLimiter } from "@/lib/assistant";
-import { assistantPrompt, dailyLimiter } from "@/lib/knowledge";
+import { assistantContext, dailyLimiter } from "@/lib/knowledge";
+import { sanitizeAnswer, toPlainText } from "@/lib/rich-text";
+import { siteUrl } from "@/lib/site";
 import { parseUpdate, sendTelegram, telegramEnabled, validSecret } from "@/lib/telegram";
 
 // Webhook of the site's public Telegram bot. Telegram sends each message here (see
@@ -37,12 +39,13 @@ export async function POST(request: Request) {
       if (!perChat.take(String(message.chatId)) || !dailyLimiter.take("all")) {
         return await reply(t.limit);
       }
+      const { prompt, allowed } = assistantContext(message.lang);
       const answer = await askGemini({
         apiKey,
         model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
-        body: geminiBody(assistantPrompt(message.lang), [], message.text),
+        body: geminiBody(prompt, [], message.text),
       });
-      await reply(answer);
+      await reply(toPlainText(sanitizeAnswer(answer, allowed), siteUrl));
     } catch (e) {
       const text = e instanceof AskError && e.code === "limit" ? t.limit : t.error;
       await reply(text).catch(() => undefined);
