@@ -17,6 +17,15 @@ Un botón flotante en todas las páginas abre un chat que responde sobre tu expe
 
 En tu computadora: pon `GEMINI_API_KEY=...` en `.env.local` y corre `npm run dev`.
 
+## Formato de las respuestas
+
+Las respuestas llegan con texto enriquecido: **negritas**, listas, emojis, enlaces y capturas de tus proyectos.
+
+- Solo se aceptan enlaces e imágenes cuyas direcciones ya están en tu contenido: páginas del sitio, demos y código de los proyectos, CV, GitHub y LinkedIn. Si el modelo inventa una dirección, se muestra como texto normal.
+- Las imágenes solo pueden ser archivos de tu sitio (por ejemplo, las capturas en `public/projects/<proyecto>/`). Si un proyecto no tiene captura, no hay imagen que mostrar.
+- No se usa HTML: el texto se convierte en elementos de React, así que no se puede inyectar código.
+- En Telegram los enlaces salen como texto con la dirección completa.
+
 ## Qué responde y qué no
 
 - Responde solo sobre ti y tu trabajo. Si le preguntan otra cosa, lo dice con amabilidad y ofrece el formulario.
@@ -28,3 +37,4 @@ En tu computadora: pon `GEMINI_API_KEY=...` en `.env.local` y corre `npm run dev
 - `src/lib/assistant.ts`: validación, topes, conocimiento, instrucciones y llamada a Gemini (con pruebas).
 - `src/app/api/ask/route.ts`: la ruta del chat.
 - `src/components/AskEdel.tsx`: el botón y el panel.
+- `src/lib/rich-text.ts` y `src/components/RichText.tsx`: formato seguro de las respuestas.

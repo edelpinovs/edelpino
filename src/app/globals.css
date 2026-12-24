@@ -606,6 +606,28 @@ main button:disabled,
 .ask-turn.assistant {
   background: var(--surface);
   border: 1px solid var(--line);
+  white-space: normal;
+}
+
+.rich p,
+.rich ul {
+  margin: 0 0 0.5rem;
+}
+
+.rich p:last-child,
+.rich ul:last-child {
+  margin-bottom: 0;
+}
+
+.rich ul {
+  padding-left: 1.2rem;
+}
+
+.rich-image {
+  display: block;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
 }
 
 .ask-turn.user {
