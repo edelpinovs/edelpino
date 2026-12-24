@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { isLocale, type Locale } from "@/i18n/config";
+import { blockTypes, editablePages, type BlockType, type EditablePage } from "./page-types";
 import { parseTheme, type Theme } from "./theme";
 
 /**
@@ -9,20 +10,7 @@ import { parseTheme, type Theme } from "./theme";
  * content/site/theme.json. Both are committed and published like the MDX content.
  */
 
-export const editablePages = ["home"] as const;
-export type EditablePage = (typeof editablePages)[number];
-
-/** Block types the editor offers. Must match the components in src/components/editor/config.tsx. */
-export const blockTypes = [
-  "Hero",
-  "FeaturedProjects",
-  "LatestPosts",
-  "TextBlock",
-  "ButtonsBlock",
-  "ImageBlock",
-  "Spacer",
-] as const;
-export type BlockType = (typeof blockTypes)[number];
+export { blockTypes, editablePages, type BlockType, type EditablePage };
 
 export interface BlockData {
   type: BlockType;

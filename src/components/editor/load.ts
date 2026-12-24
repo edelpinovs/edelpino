@@ -2,7 +2,12 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { getPosts, getProjects, publicFile, publicImages } from "@/lib/content";
 import { defaultHomePage } from "@/lib/home-default";
-import { loadPage, type PageData } from "@/lib/pages";
+import {
+  defaultContactPage,
+  defaultExperiencePage,
+  defaultProjectsPage,
+} from "@/lib/page-defaults";
+import { loadPage, type EditablePage, type PageData } from "@/lib/pages";
 import { author } from "@/lib/site";
 import { profiles } from "@/data/profile";
 import type { SiteMetadata } from "./types";
@@ -18,6 +23,7 @@ export function loadSiteMetadata(lang: Locale, dict: Dictionary): SiteMetadata {
     })),
     posts: getPosts("blog", lang),
     cv: publicFile(`cv/cv-${lang}.pdf`),
+    formId: process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID,
   };
 }
 
@@ -35,4 +41,15 @@ export function loadHomePage(lang: Locale, dict: Dictionary): PageData {
       labels: dict.home,
     })
   );
+}
+
+/** Any editable page: the published one, or its default blocks until it is published. */
+export function loadEditablePage(page: EditablePage, lang: Locale, dict: Dictionary): PageData {
+  if (page === "home") return loadHomePage(lang, dict);
+  const saved = loadPage(page, lang);
+  if (saved) return saved;
+  const profile = profiles[lang];
+  if (page === "projects") return defaultProjectsPage(profile, dict);
+  if (page === "experience") return defaultExperiencePage(profile, dict);
+  return defaultContactPage(profile, dict);
 }

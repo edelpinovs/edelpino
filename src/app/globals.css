@@ -539,3 +539,8 @@ main button:disabled {
 .editor-lang[aria-current="true"] {
   text-decoration: none;
 }
+
+.editor-nav {
+  display: inline-flex;
+  margin-right: 0.75rem;
+}

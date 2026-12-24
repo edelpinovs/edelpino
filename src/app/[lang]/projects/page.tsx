@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { profiles } from "@/data/profile";
+import { EditablePage } from "@/components/editor/EditablePage";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getProjects, publicImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -24,28 +22,5 @@ export async function generateMetadata({
 export default async function Projects({ params }: PageProps<"/[lang]/projects">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { projects: dict } = await getDictionary(lang);
-  const items = getProjects(lang).map(({ meta }) => ({
-    meta,
-    cover: publicImages(`projects/${meta.slug}`)[0],
-  }));
-  const others = profiles[lang].otherProjects;
-  return (
-    <>
-      <h1>{dict.title}</h1>
-      <p className="lead">{dict.intro}</p>
-      <ProjectGrid lang={lang} items={items} dict={dict} />
-      <section>
-        <h2>{dict.more}</h2>
-        <ul className="other-projects">
-          {others.map((p) => (
-            <li key={p.name}>
-              <strong>{p.name}:</strong> {p.summary} {p.demo && <a href={p.demo}>{dict.demo} ↗</a>}{" "}
-              {p.repo && <a href={p.repo}>{dict.code} ↗</a>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
-  );
+  return <EditablePage page="projects" lang={lang} />;
 }

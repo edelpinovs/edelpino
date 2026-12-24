@@ -5,7 +5,7 @@ import "@puckeditor/core/puck.css";
 import { useState } from "react";
 import labels from "@/i18n/dictionaries/es.json";
 import { locales, type Locale } from "@/i18n/config";
-import type { EditablePage } from "@/lib/pages";
+import { editablePages, type EditablePage } from "@/lib/page-types";
 import { siteConfig, type SiteData } from "./config";
 import type { SiteMetadata } from "./types";
 
@@ -51,11 +51,23 @@ export function Editor({
                 {status}
               </span>
             )}
+            <nav aria-label={t.pageLabel} className="editor-nav">
+              {editablePages.map((p) => (
+                <a
+                  key={p}
+                  className="editor-lang"
+                  href={`/editor?page=${p}&lang=${lang}`}
+                  aria-current={p === page}
+                >
+                  {t.pages[p]}
+                </a>
+              ))}
+            </nav>
             {locales.map((l) => (
               <a
                 key={l}
                 className="editor-lang"
-                href={`/editor?lang=${l}`}
+                href={`/editor?page=${page}&lang=${l}`}
                 aria-current={l === lang}
               >
                 {l.toUpperCase()}
