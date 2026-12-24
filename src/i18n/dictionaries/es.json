@@ -111,6 +111,14 @@
     "privacy": "Respuestas generadas con IA (Google Gemini) solo a partir del perfil público de Edel. No escribas datos personales.",
     "close": "Cerrar"
   },
+  "telegram": {
+    "start": "Hola, soy el asistente de Edel Pino. Pregúntame por su experiencia, sus proyectos, sus estudios o cómo contactarlo.",
+    "onlyText": "Por ahora solo entiendo mensajes de texto.",
+    "tooLong": "Tu pregunta es muy larga. ¿Puedes hacerla más corta?",
+    "unavailable": "El asistente no está activo en este momento. Puedes escribirle a Edel desde su sitio: https://edelpino.vercel.app/es/contacto",
+    "limit": "Llegaste al límite de preguntas por ahora. Intenta más tarde o escríbele a Edel desde su sitio: https://edelpino.vercel.app/es/contacto",
+    "error": "No pude responder ahora. Intenta de nuevo en un momento."
+  },
   "editor": {
     "title": "Editor del sitio",
     "publish": "Publicar",
