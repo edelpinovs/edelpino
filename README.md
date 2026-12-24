@@ -6,6 +6,10 @@ En línea: <https://edelpino.vercel.app> (`/es` y `/en`).
 
 Hecho con [MyProfessionalTemplate](https://github.com/edelpinovs/MyProfessionalTemplate): Next.js 16, React 19, TypeScript estricto, Vitest, ESLint, Prettier, Conventional Commits y CI en GitHub Actions.
 
+## Editar el inicio y el tema
+
+Con `npm run dev`, abre <http://localhost:3000/editor>: arrastras bloques, cambias colores y tipografía, y al publicar se guardan archivos JSON en `content/` que subes con un PR. Guía: [docs/EDITOR.md](docs/EDITOR.md).
+
 ## Escribir contenido
 
 Todo el contenido son archivos MDX en `content/`. Escribes, haces push en una rama, abres un PR y Vercel publica al fusionar.

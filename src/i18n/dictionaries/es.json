@@ -98,5 +98,64 @@
   "footer": {
     "rights": "Edel Pino González",
     "source": "Código del sitio"
+  },
+  "editor": {
+    "title": "Editor del sitio",
+    "publish": "Publicar",
+    "saved": "Guardado en el repositorio. Haz commit y abre un PR para publicarlo.",
+    "failed": "No se pudo guardar",
+    "pageLabel": "Página",
+    "pages": {
+      "home": "Inicio"
+    },
+    "blocks": {
+      "Hero": "Portada",
+      "FeaturedProjects": "Proyectos",
+      "LatestPosts": "Blog reciente",
+      "TextBlock": "Texto",
+      "ButtonsBlock": "Botones",
+      "ImageBlock": "Imagen",
+      "Spacer": "Espacio"
+    },
+    "fields": {
+      "eyebrow": "Antetítulo",
+      "title": "Título",
+      "lead": "Subtítulo",
+      "body": "Texto (deja una línea vacía entre párrafos)",
+      "note": "Nota",
+      "projectsLabel": "Botón de proyectos (vacío lo oculta)",
+      "contactLabel": "Botón de contacto (vacío lo oculta)",
+      "cvLabel": "Botón de CV (vacío lo oculta)",
+      "linkLabel": "Texto del enlace",
+      "count": "Cuántos mostrar",
+      "onlyFeatured": "Solo destacados",
+      "align": "Alineación",
+      "items": "Botones",
+      "label": "Texto",
+      "href": "Enlace (/es/..., https:// o mailto:)",
+      "style": "Estilo",
+      "src": "Imagen (/projects/... o https://)",
+      "alt": "Descripción de la imagen",
+      "caption": "Pie de foto",
+      "size": "Tamaño",
+      "accent": "Color principal (#rrggbb)",
+      "accentDark": "Color principal en modo oscuro (#rrggbb)",
+      "radius": "Redondeo de esquinas (0 a 32)",
+      "font": "Tipografía"
+    },
+    "options": {
+      "yes": "Sí",
+      "no": "No",
+      "left": "Izquierda",
+      "center": "Centro",
+      "primary": "Principal",
+      "secondary": "Secundario",
+      "small": "Chico",
+      "medium": "Mediano",
+      "large": "Grande",
+      "system": "Sistema",
+      "serif": "Serif",
+      "mono": "Monoespaciada"
+    }
   }
 }

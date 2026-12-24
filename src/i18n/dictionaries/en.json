@@ -98,5 +98,64 @@
   "footer": {
     "rights": "Edel Pino González",
     "source": "Site source"
+  },
+  "editor": {
+    "title": "Site editor",
+    "publish": "Publish",
+    "saved": "Saved in the repository. Commit it and open a PR to publish it.",
+    "failed": "Could not save",
+    "pageLabel": "Page",
+    "pages": {
+      "home": "Home"
+    },
+    "blocks": {
+      "Hero": "Hero",
+      "FeaturedProjects": "Projects",
+      "LatestPosts": "Latest posts",
+      "TextBlock": "Text",
+      "ButtonsBlock": "Buttons",
+      "ImageBlock": "Image",
+      "Spacer": "Spacer"
+    },
+    "fields": {
+      "eyebrow": "Eyebrow",
+      "title": "Title",
+      "lead": "Subtitle",
+      "body": "Text (leave a blank line between paragraphs)",
+      "note": "Note",
+      "projectsLabel": "Projects button (empty hides it)",
+      "contactLabel": "Contact button (empty hides it)",
+      "cvLabel": "CV button (empty hides it)",
+      "linkLabel": "Link text",
+      "count": "How many to show",
+      "onlyFeatured": "Featured only",
+      "align": "Alignment",
+      "items": "Buttons",
+      "label": "Text",
+      "href": "Link (/en/..., https:// or mailto:)",
+      "style": "Style",
+      "src": "Image (/projects/... or https://)",
+      "alt": "Image description",
+      "caption": "Caption",
+      "size": "Size",
+      "accent": "Main color (#rrggbb)",
+      "accentDark": "Main color in dark mode (#rrggbb)",
+      "radius": "Corner radius (0 to 32)",
+      "font": "Font"
+    },
+    "options": {
+      "yes": "Yes",
+      "no": "No",
+      "left": "Left",
+      "center": "Center",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "system": "System",
+      "serif": "Serif",
+      "mono": "Monospace"
+    }
   }
 }
