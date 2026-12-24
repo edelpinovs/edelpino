@@ -106,7 +106,10 @@
     "failed": "No se pudo guardar",
     "pageLabel": "Página",
     "pages": {
-      "home": "Inicio"
+      "home": "Inicio",
+      "projects": "Proyectos",
+      "experience": "Experiencia",
+      "contact": "Contacto"
     },
     "blocks": {
       "Hero": "Portada",
@@ -115,7 +118,14 @@
       "TextBlock": "Texto",
       "ButtonsBlock": "Botones",
       "ImageBlock": "Imagen",
-      "Spacer": "Espacio"
+      "Spacer": "Espacio",
+      "PageIntro": "Encabezado de página",
+      "ProjectsGallery": "Galería de proyectos",
+      "LinkList": "Lista con enlaces",
+      "Timeline": "Línea de tiempo",
+      "BulletList": "Lista",
+      "SkillGroups": "Habilidades",
+      "ContactBlock": "Formulario y redes"
     },
     "fields": {
       "eyebrow": "Antetítulo",
@@ -141,7 +151,19 @@
       "accent": "Color principal (#rrggbb)",
       "accentDark": "Color principal en modo oscuro (#rrggbb)",
       "radius": "Redondeo de esquinas (0 a 32)",
-      "font": "Tipografía"
+      "font": "Tipografía",
+      "withFilter": "Filtro por tipo",
+      "name": "Nombre",
+      "summary": "Resumen",
+      "demo": "Demo (https://)",
+      "repo": "Código (https://)",
+      "period": "Periodo",
+      "org": "Lugar",
+      "detail": "Detalle",
+      "text": "Texto",
+      "inline": "En una línea",
+      "groups": "Grupos",
+      "groupItems": "Elementos (separados por coma)"
     },
     "options": {
       "yes": "Sí",

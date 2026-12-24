@@ -9,4 +9,6 @@ export interface SiteMetadata {
   projects: { meta: ProjectMeta; cover?: string }[];
   posts: Entry<PostMeta>[];
   cv?: string;
+  /** Formspree form id (public), or undefined while the form is not active. */
+  formId?: string;
 }

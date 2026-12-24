@@ -106,7 +106,10 @@
     "failed": "Could not save",
     "pageLabel": "Page",
     "pages": {
-      "home": "Home"
+      "home": "Home",
+      "projects": "Projects",
+      "experience": "Experience",
+      "contact": "Contact"
     },
     "blocks": {
       "Hero": "Hero",
@@ -115,7 +118,14 @@
       "TextBlock": "Text",
       "ButtonsBlock": "Buttons",
       "ImageBlock": "Image",
-      "Spacer": "Spacer"
+      "Spacer": "Spacer",
+      "PageIntro": "Page header",
+      "ProjectsGallery": "Project gallery",
+      "LinkList": "List with links",
+      "Timeline": "Timeline",
+      "BulletList": "List",
+      "SkillGroups": "Skills",
+      "ContactBlock": "Form and profiles"
     },
     "fields": {
       "eyebrow": "Eyebrow",
@@ -141,7 +151,19 @@
       "accent": "Main color (#rrggbb)",
       "accentDark": "Main color in dark mode (#rrggbb)",
       "radius": "Corner radius (0 to 32)",
-      "font": "Font"
+      "font": "Font",
+      "withFilter": "Filter by kind",
+      "name": "Name",
+      "summary": "Summary",
+      "demo": "Demo (https://)",
+      "repo": "Code (https://)",
+      "period": "Period",
+      "org": "Place",
+      "detail": "Detail",
+      "text": "Text",
+      "inline": "On one line",
+      "groups": "Groups",
+      "groupItems": "Items (comma separated)"
     },
     "options": {
       "yes": "Yes",
