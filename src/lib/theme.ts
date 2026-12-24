@@ -65,15 +65,24 @@ export function parseTheme(raw: unknown): Theme {
   };
 }
 
-/** Dark or light text, whichever reads better on the given background color. */
-export function contrastText(background: string): string {
-  const hex = color(background, "background").slice(1);
+function luminance(hex: string): number {
+  const value = color(hex, "background").slice(1);
   const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    const c = parseInt(value.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   }) as [number, number, number];
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 0.4 ? "#0b1120" : "#ffffff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+const darkText = "#0b1120";
+const lightText = "#ffffff";
+
+/** Dark or light text, whichever has the higher WCAG contrast on the given background. */
+export function contrastText(background: string): string {
+  const bg = luminance(background);
+  const withLight = (luminance(lightText) + 0.05) / (bg + 0.05);
+  const withDark = (bg + 0.05) / (luminance(darkText) + 0.05);
+  return withDark > withLight ? darkText : lightText;
 }
 
 /** CSS that overrides the variables in globals.css with the theme's values. */
