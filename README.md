@@ -14,6 +14,10 @@ Con `npm run dev`, abre <http://localhost:3000/editor>: arrastras bloques, cambi
 
 Un chat flotante responde sobre tu perfil y proyectos con Gemini (nivel gratis). Se activa con `GEMINI_API_KEY` en Vercel. Guía: [docs/CHAT.md](docs/CHAT.md).
 
+## Bot de Telegram
+
+El mismo asistente responde en Telegram. Se activa con `TELEGRAM_BOT_TOKEN` y `TELEGRAM_WEBHOOK_SECRET`. Guía: [docs/TELEGRAM.md](docs/TELEGRAM.md).
+
 ## Escribir contenido
 
 Todo el contenido son archivos MDX en `content/`. Escribes, haces push en una rama, abres un PR y Vercel publica al fusionar.
