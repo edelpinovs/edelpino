@@ -50,13 +50,16 @@ describe("answerMessage", () => {
     expect(await answerMessage(msg("1"), texts, deps({ daily }))).toBe("limit");
   });
 
-  it("turns failures into the error or limit text", async () => {
+  it("turns failures into the error or limit text and reports them", async () => {
+    const onError = vi.fn();
     const failing = deps({
       ask: async () => {
         throw new Error("boom");
       },
+      onError,
     });
     expect(await answerMessage(msg("hola"), texts, failing)).toBe("error");
+    expect(onError).toHaveBeenCalledWith("boom");
     const quota = deps({
       ask: async () => {
         throw new AskError("limit", "quota");

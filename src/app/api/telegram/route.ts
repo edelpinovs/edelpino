@@ -43,9 +43,13 @@ export async function POST(request: Request) {
               model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
               body: geminiBody(prompt, [], question),
             }),
+          onError: (reason) => console.error(`[telegram] assistant failed: ${reason}`),
           format: (answer) => toPlainText(answer, siteUrl),
         });
-    await sendTelegram({ token, chatId: message.chatId, text }).catch(() => undefined);
+    // A wrong TELEGRAM_BOT_TOKEN shows up here (Vercel → Logs), since the webhook still answers 200.
+    await sendTelegram({ token, chatId: message.chatId, text }).catch((e: unknown) =>
+      console.error(`[telegram] sendMessage failed: ${e instanceof Error ? e.message : String(e)}`),
+    );
   });
   return new Response("ok");
 }

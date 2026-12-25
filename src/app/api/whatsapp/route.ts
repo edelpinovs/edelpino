@@ -33,6 +33,7 @@ export async function POST(request: Request) {
         model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
         body: geminiBody(prompt, [], question),
       }),
+    onError: (reason) => console.error(`[whatsapp] assistant failed: ${reason}`),
     format: (answer) => toWhatsAppText(answer, siteUrl),
   });
   return Response.json({ reply });

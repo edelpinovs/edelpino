@@ -27,3 +27,11 @@ Opcional: con BotFather (`/setdescription`, `/setuserpic`) le pones descripción
 - Telegram manda cada mensaje a `https://edelpino.vercel.app/api/telegram` con el secreto en una cabecera. Sin el secreto correcto la ruta responde 403; sin token responde 404.
 - Responde solo chats privados y mensajes de texto, en inglés si el Telegram del usuario está en inglés y en español si no.
 - Cada mensaje se responde por separado: el bot no recuerda la conversación.
+
+## Si el bot no contesta
+
+Corre `npm run telegram:webhook -- info`. Te dice a qué dirección apunta el webhook, el último error de Telegram y qué revisar:
+
+- **404:** faltan las variables en Vercel (Production) o no volviste a desplegar.
+- **403:** el `TELEGRAM_WEBHOOK_SECRET` de Vercel y el de `.env.local` no son iguales. Ponlos iguales, vuelve a desplegar y corre `npm run telegram:webhook`.
+- **Sin error pero sin respuesta:** en Vercel → proyecto → Logs, busca líneas `[telegram]`. `sendMessage failed: ... 401` o `404` significa que el `TELEGRAM_BOT_TOKEN` de Vercel no es el del bot. `assistant failed` es un problema con Gemini.

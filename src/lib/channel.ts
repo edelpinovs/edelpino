@@ -25,6 +25,8 @@ export interface ChannelDeps {
   ask: (opts: { apiKey: string; prompt: string; question: string }) => Promise<string>;
   /** Turns the sanitized Markdown into what the channel shows. */
   format: (answer: string) => string;
+  /** Where failures are reported (the server log). Never receives the message text. */
+  onError?: (reason: string) => void;
 }
 
 /** The reply text for one incoming message; never throws. */
@@ -42,6 +44,7 @@ export async function answerMessage(
     const answer = await deps.ask({ apiKey: deps.apiKey, prompt, question: message.text });
     return deps.format(sanitizeAnswer(answer, allowed));
   } catch (e) {
+    deps.onError?.(e instanceof Error ? e.message : String(e));
     return e instanceof AskError && e.code === "limit" ? texts.limit : texts.error;
   }
 }
