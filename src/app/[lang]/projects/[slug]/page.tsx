@@ -3,13 +3,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mdx } from "@/components/Mdx";
+import { LoopVideo } from "@/components/LoopVideo";
 import { ProjectCover } from "@/components/ProjectCover";
+import { ProjectVideo } from "@/components/ProjectVideo";
 import { scenes } from "@/components/scenes/registry";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getEntry, getProjects, publicImages, type ProjectMeta } from "@/lib/content";
+import { getEntry, getProjects, publicFile, publicImages, type ProjectMeta } from "@/lib/content";
 import { localePath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { loopPath } from "@/lib/video";
 
 export const dynamicParams = false;
 
@@ -48,6 +51,7 @@ export default async function Project({ params }: PageProps<"/[lang]/projects/[s
   const { projects: dict } = await getDictionary(found.lang);
   const images = publicImages(`projects/${slug}`);
   const Scene = scenes[slug];
+  const loop = publicFile(loopPath(slug));
 
   return (
     <article className="case">
@@ -71,7 +75,15 @@ export default async function Project({ params }: PageProps<"/[lang]/projects/[s
           <span className="muted">{dict.privateCode}</span>
         )}
       </p>
-      {Scene ? <Scene /> : <ProjectCover title={meta.title} image={images[0]} />}
+      {meta.video ? (
+        <ProjectVideo url={meta.video} title={`${dict.video}: ${meta.title}`} />
+      ) : Scene ? (
+        <Scene />
+      ) : loop ? (
+        <LoopVideo src={loop} poster={images[0]} />
+      ) : (
+        <ProjectCover title={meta.title} image={images[0]} />
+      )}
       <dl className="facts">
         <div>
           <dt>{dict.role}</dt>

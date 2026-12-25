@@ -9,6 +9,7 @@ import { ProjectCard } from "./ProjectCard";
 export interface GridItem {
   meta: ProjectMeta;
   cover?: string;
+  loop?: string;
 }
 
 /** Project cards with a filter by kind (university, product, client, hobby). */
@@ -40,8 +41,15 @@ export function ProjectGrid({
         ))}
       </div>
       <div className="grid">
-        {shown.map(({ meta, cover }) => (
-          <ProjectCard key={meta.slug} lang={lang} meta={meta} cover={cover} dict={dict} />
+        {shown.map(({ meta, cover, loop }) => (
+          <ProjectCard
+            key={meta.slug}
+            lang={lang}
+            meta={meta}
+            cover={cover}
+            loop={loop}
+            dict={dict}
+          />
         ))}
       </div>
     </>

@@ -7,3 +7,5 @@ Una carpeta por proyecto, con el mismo nombre que su archivo en `content/project
 - Formatos: png, jpg, webp, gif o avif. Recomendado: webp de 1600 px de ancho.
 
 Sin imágenes, la tarjeta muestra una portada generada con las iniciales del proyecto.
+
+Si el proyecto tiene clip en bucle (`public/videos/<proyecto>/loop.mp4`), la portada sirve como imagen fija del video.
