@@ -39,3 +39,7 @@ Los dos horizontales están en YouTube como no listados, con subtítulos y músi
 ## Plataforma de Gestión de la Producción Científica (SIGeC)
 
 La demo pública solo muestra el inicio de sesión, así que los MP4 (horizontal 16:9 y vertical 9:16, en español e inglés) se grabaron con la aplicación corriendo en local, con los datos de demostración del propio repo (`npm run db:demo`) y nombres, títulos y departamentos ficticios. No aparece ningún profesor real. Cada escena lleva la nota «Datos ficticios de demostración». La música es una pista original compuesta para estos videos, sin samples de terceros.
+
+## GorgoyHomes
+
+Los MP4 (horizontal 16:9 y vertical 9:16, en español e inglés) usan capturas de lo que hoy muestra gorgoy-homes.vercel.app: portada, catálogo, testimonios, portal de acceso y la versión en español. Las secciones de proceso y contacto no aparecen porque sus animaciones no se activaron en el navegador de captura. La música es una pista original compuesta para estos videos.
