@@ -119,6 +119,13 @@
     "limit": "You've reached the question limit for now. Try later or reach Edel from his site: https://edelpino.vercel.app/en/contact",
     "error": "I couldn't answer right now. Please try again in a moment."
   },
+  "whatsapp": {
+    "onlyText": "For now I only understand text messages. 🙂",
+    "tooLong": "Your question is too long. Could you make it shorter?",
+    "unavailable": "The assistant isn't active right now. You can reach Edel from his site: https://edelpino.vercel.app/en/contact",
+    "limit": "You've reached the question limit for now. Try later or reach Edel from his site: https://edelpino.vercel.app/en/contact",
+    "error": "I couldn't answer right now. Please try again in a moment."
+  },
   "editor": {
     "title": "Site editor",
     "publish": "Publish",

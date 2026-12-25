@@ -7,7 +7,8 @@ import { localePath } from "./routes";
 import { absoluteUrl, author } from "./site";
 
 // The assistant's instructions plus everything it may say, built once per language and
-// shared by the web chat (/api/ask) and the Telegram bot (/api/telegram).
+// shared by the web chat (/api/ask), the Telegram bot (/api/telegram) and WhatsApp
+// (/api/whatsapp).
 
 export interface AssistantContext {
   prompt: string;
@@ -51,5 +52,5 @@ export function assistantPrompt(lang: Locale): string {
   return assistantContext(lang).prompt;
 }
 
-/** Daily ceiling shared by the web chat and the Telegram bot (per server instance). */
+/** Daily ceiling shared by the web chat, Telegram and WhatsApp (per server instance). */
 export const dailyLimiter = new RateLimiter(limits.perDay, 24 * 60 * 60 * 1000);
