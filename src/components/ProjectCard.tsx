@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { ProjectMeta } from "@/lib/content-types";
 import { localePath } from "@/lib/routes";
+import { LoopVideo } from "./LoopVideo";
 import { ProjectCover } from "./ProjectCover";
 
 export function ProjectCard({
@@ -10,16 +11,22 @@ export function ProjectCard({
   meta,
   dict,
   cover,
+  loop,
 }: {
   lang: Locale;
   meta: ProjectMeta;
   dict: Dictionary["projects"];
   cover?: string;
+  loop?: string;
 }) {
   return (
     <article className="card project-card">
       <Link href={localePath(lang, "projects", meta.slug)} className="card-link">
-        <ProjectCover title={meta.title} image={cover} />
+        {loop ? (
+          <LoopVideo src={loop} poster={cover} />
+        ) : (
+          <ProjectCover title={meta.title} image={cover} />
+        )}
         <div className="card-body">
           <p className="eyebrow">{dict.kinds[meta.kind]}</p>
           <h3>{meta.title}</h3>

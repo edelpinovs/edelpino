@@ -197,13 +197,14 @@ export const siteConfig: SiteConfig = {
               {linkLabel && <Link href={localePath(lang, "projects")}>{linkLabel} →</Link>}
             </div>
             <div className="grid">
-              {shown.map(({ meta, cover }) => (
+              {shown.map(({ meta, cover, loop }) => (
                 <ProjectCard
                   key={meta.slug}
                   lang={lang}
                   meta={meta}
                   dict={dict.projects}
                   cover={cover}
+                  loop={loop}
                 />
               ))}
             </div>
@@ -369,13 +370,14 @@ export const siteConfig: SiteConfig = {
         }
         return (
           <div className="grid">
-            {projects.map(({ meta, cover }) => (
+            {projects.map(({ meta, cover, loop }) => (
               <ProjectCard
                 key={meta.slug}
                 lang={lang}
                 meta={meta}
                 dict={dict.projects}
                 cover={cover}
+                loop={loop}
               />
             ))}
           </div>

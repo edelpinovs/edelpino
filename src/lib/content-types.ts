@@ -32,6 +32,8 @@ export interface ProjectMeta extends BaseMeta {
   status: string;
   demo?: string;
   repo?: string;
+  /** Full demo video on YouTube (watch, share or shorts link). */
+  video?: string;
 }
 
 export type EntryMeta = PostMeta | ProjectMeta;

@@ -11,6 +11,7 @@ import {
   type ProjectKind,
   type ProjectMeta,
 } from "./content-types";
+import { youtubeId } from "./video";
 
 export * from "./content-types";
 
@@ -44,6 +45,14 @@ function optionalUrl(data: Record<string, unknown>, key: string, file: string): 
   if (value === undefined || value === null || value === "") return undefined;
   if (typeof value !== "string" || !/^https:\/\//.test(value)) {
     throw new ContentError(file, `"${key}" must be an https:// address`);
+  }
+  return value;
+}
+
+function youtubeUrl(data: Record<string, unknown>, file: string): string | undefined {
+  const value = optionalUrl(data, "video", file);
+  if (value !== undefined && !youtubeId(value)) {
+    throw new ContentError(file, `"video" must be a YouTube link`);
   }
   return value;
 }
@@ -104,6 +113,7 @@ export function parseEntry(collection: Collection, lang: Locale, slug: string, r
       stack: list(data, "stack", file),
       demo: optionalUrl(data, "demo", file),
       repo: optionalUrl(data, "repo", file),
+      video: youtubeUrl(data, file),
     },
     body: content,
   };

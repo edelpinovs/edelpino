@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { getPosts, getProjects, publicFile, publicImages } from "@/lib/content";
+import { loopPath } from "@/lib/video";
 import { defaultHomePage } from "@/lib/home-default";
 import {
   defaultContactPage,
@@ -20,6 +21,7 @@ export function loadSiteMetadata(lang: Locale, dict: Dictionary): SiteMetadata {
     projects: getProjects(lang).map(({ meta }) => ({
       meta,
       cover: publicImages(`projects/${meta.slug}`)[0],
+      loop: publicFile(loopPath(meta.slug)),
     })),
     posts: getPosts("blog", lang),
     cv: publicFile(`cv/cv-${lang}.pdf`),

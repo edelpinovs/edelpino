@@ -1,0 +1,28 @@
+# Videos demo de los proyectos
+
+Cada proyecto puede tener dos piezas:
+
+| Pieza                               | Dónde vive                          | Cómo se activa                                              |
+| ----------------------------------- | ----------------------------------- | ----------------------------------------------------------- |
+| Clip en bucle (10–15 s, sin sonido) | `public/videos/<proyecto>/loop.mp4` | Basta con que el archivo exista                             |
+| Video completo (60–90 s)            | YouTube, como no listado            | Campo `video` en `content/projects/<idioma>/<proyecto>.mdx` |
+
+## Subir el video completo
+
+1. Sube el MP4 de cada idioma a YouTube como **no listado**.
+2. Copia el enlace para compartir (por ejemplo `https://youtu.be/XXXXXXXXXXX`).
+3. Agrégalo a la ficha de ese idioma:
+
+   ```yaml
+   video: https://youtu.be/XXXXXXXXXXX
+   ```
+
+4. Abre un PR. La página del proyecto muestra el video en lugar de la portada. Solo se aceptan enlaces de YouTube; cualquier otro hace fallar la validación del contenido.
+
+## Orden en la cabecera del proyecto
+
+Video de YouTube → escena 3D → clip en bucle → primera captura → portada con iniciales.
+
+## Piloto: GooolHub
+
+Los MP4 de GooolHub (español e inglés) y sus subtítulos `.vtt` se hicieron con capturas reales de la demo pública, animadas con ffmpeg. No están en el repositorio para no inflarlo.

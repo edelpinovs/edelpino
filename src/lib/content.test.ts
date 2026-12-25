@@ -62,8 +62,19 @@ describe("parseEntry", () => {
       order: 2,
       featured: true,
       repo: undefined,
+      video: undefined,
       date: "",
     });
+  });
+
+  it("reads a project video", () => {
+    const { meta } = parseEntry(
+      "projects",
+      "es",
+      "pades",
+      project("video: https://youtu.be/dQw4w9WgXcQ"),
+    );
+    expect(meta).toMatchObject({ video: "https://youtu.be/dQw4w9WgXcQ" });
   });
 
   it.each([
@@ -81,6 +92,7 @@ describe("parseEntry", () => {
     ["missing order", project().replace("order: 2\n", "")],
     ["http demo", project().replace("https://pades.example", "http://pades.example")],
     ["missing role", project().replace("role: Autor\n", "")],
+    ["video not on YouTube", project("video: https://vimeo.com/123")],
     ["bad date", project('date: "2026"')],
   ])("rejects a project with %s", (_, raw) => {
     expect(() => parseEntry("projects", "es", "pades", raw)).toThrow(ContentError);
