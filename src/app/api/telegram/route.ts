@@ -1,8 +1,9 @@
 import { after } from "next/server";
 import { getDictionary } from "@/i18n/dictionaries";
-import { askGemini, AskError, geminiBody, limits, RateLimiter } from "@/lib/assistant";
+import { askGemini, geminiBody, limits, RateLimiter } from "@/lib/assistant";
+import { answerMessage } from "@/lib/channel";
 import { assistantContext, dailyLimiter } from "@/lib/knowledge";
-import { sanitizeAnswer, toPlainText } from "@/lib/rich-text";
+import { toPlainText } from "@/lib/rich-text";
 import { siteUrl } from "@/lib/site";
 import { parseUpdate, sendTelegram, telegramEnabled, validSecret } from "@/lib/telegram";
 
@@ -29,27 +30,22 @@ export async function POST(request: Request) {
   // Telegram retries slow webhooks, so the reply happens after the response.
   after(async () => {
     const { telegram: t } = await getDictionary(message.lang);
-    const reply = (text: string) => sendTelegram({ token, chatId: message.chatId, text });
-    try {
-      if (message.isStart) return await reply(t.start);
-      if (!message.text) return await reply(t.onlyText);
-      if (message.text.length > limits.questionChars) return await reply(t.tooLong);
-      const apiKey = process.env.GEMINI_API_KEY?.trim();
-      if (!apiKey) return await reply(t.unavailable);
-      if (!perChat.take(String(message.chatId)) || !dailyLimiter.take("all")) {
-        return await reply(t.limit);
-      }
-      const { prompt, allowed } = assistantContext(message.lang);
-      const answer = await askGemini({
-        apiKey,
-        model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
-        body: geminiBody(prompt, [], message.text),
-      });
-      await reply(toPlainText(sanitizeAnswer(answer, allowed), siteUrl));
-    } catch (e) {
-      const text = e instanceof AskError && e.code === "limit" ? t.limit : t.error;
-      await reply(text).catch(() => undefined);
-    }
+    const text = message.isStart
+      ? t.start
+      : await answerMessage({ sender: String(message.chatId), ...message }, t, {
+          apiKey: process.env.GEMINI_API_KEY?.trim(),
+          perSender: perChat,
+          daily: dailyLimiter,
+          context: assistantContext,
+          ask: ({ apiKey, prompt, question }) =>
+            askGemini({
+              apiKey,
+              model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
+              body: geminiBody(prompt, [], question),
+            }),
+          format: (answer) => toPlainText(answer, siteUrl),
+        });
+    await sendTelegram({ token, chatId: message.chatId, text }).catch(() => undefined);
   });
   return new Response("ok");
 }

@@ -18,6 +18,10 @@ Un chat flotante responde sobre tu perfil y proyectos con Gemini (nivel gratis).
 
 El mismo asistente responde en Telegram. Se activa con `TELEGRAM_BOT_TOKEN` y `TELEGRAM_WEBHOOK_SECRET`. Guía: [docs/TELEGRAM.md](docs/TELEGRAM.md).
 
+## Asistente de WhatsApp
+
+El mismo asistente responde en el número 2 por un puente en la máquina de Azure (OpenWA, no oficial). Se activa con `WHATSAPP_BRIDGE_SECRET`. Guía: [docs/WHATSAPP.md](docs/WHATSAPP.md).
+
 ## Escribir contenido
 
 Todo el contenido son archivos MDX en `content/`. Escribes, haces push en una rama, abres un PR y Vercel publica al fusionar.

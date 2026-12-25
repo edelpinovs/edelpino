@@ -24,7 +24,7 @@ Las respuestas llegan con texto enriquecido: **negritas**, listas, emojis, enlac
 - Solo se aceptan enlaces e imágenes cuyas direcciones ya están en tu contenido: páginas del sitio, demos y código de los proyectos, CV, GitHub y LinkedIn. Si el modelo inventa una dirección, se muestra como texto normal.
 - Las imágenes solo pueden ser archivos de tu sitio (por ejemplo, las capturas en `public/projects/<proyecto>/`). Si un proyecto no tiene captura, no hay imagen que mostrar.
 - No se usa HTML: el texto se convierte en elementos de React, así que no se puede inyectar código.
-- En Telegram los enlaces salen como texto con la dirección completa.
+- En Telegram y WhatsApp los enlaces salen como texto con la dirección completa (en WhatsApp las negritas usan `*así*`).
 
 ## Qué responde y qué no
 
