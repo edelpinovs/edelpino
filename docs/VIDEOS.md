@@ -30,3 +30,8 @@ Los MP4 de GooolHub (español e inglés) y sus subtítulos `.vtt` se hicieron co
 ## GT2026
 
 Los MP4 de GT2026 (horizontal 16:9 y vertical 9:16, en español e inglés) se hicieron igual, con capturas de las páginas públicas de la demo. Los nombres de los jugadores y campeones están difuminados en el video, en el clip en bucle y en la galería, porque son alumnos reales. El panel de administración no aparece porque necesita sesión.
+
+Los dos horizontales están en YouTube como no listados, con subtítulos y música original compuesta para estos videos (sin samples de terceros, sin Content ID):
+
+- Español: https://youtu.be/5lD7tCTXCQg
+- Inglés: https://youtu.be/tQXfOuXbUv0
