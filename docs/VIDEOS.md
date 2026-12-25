@@ -35,3 +35,7 @@ Los dos horizontales están en YouTube como no listados, con subtítulos y músi
 
 - Español: https://youtu.be/5lD7tCTXCQg
 - Inglés: https://youtu.be/tQXfOuXbUv0
+
+## GorgoyHomes
+
+Los MP4 (horizontal 16:9 y vertical 9:16, en español e inglés) usan capturas de lo que hoy muestra gorgoy-homes.vercel.app: portada, catálogo, testimonios, portal de acceso y la versión en español. Las secciones de proceso y contacto no aparecen porque sus animaciones no se activaron en el navegador de captura. La música es una pista original compuesta para estos videos.
