@@ -1,0 +1,66 @@
+name: Clean up Vercel previews
+
+# When a PR is merged, deletes the Vercel preview deployments of its branch.
+# While the PR is open its preview stays available; production is never touched.
+# Needs the VERCEL_TOKEN secret (Settings > Secrets and variables > Actions).
+# Optional variables: VERCEL_PROJECT (Vercel project name or ID) and
+# VERCEL_TEAM_SLUG (Vercel account). Without the token the job does nothing.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  limpiar:
+    # Merged PRs from branches of this repository only (forks get no secrets).
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PROYECTO: ${{ vars.VERCEL_PROJECT || github.event.repository.name }}
+      EQUIPO: ${{ vars.VERCEL_TEAM_SLUG || 'edelpinovs-projects' }}
+      RAMA: ${{ github.event.pull_request.head.ref }}
+      PRINCIPAL: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Delete the branch previews
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN}" ]; then
+            echo "VERCEL_TOKEN secret is missing: nothing is deleted."
+            exit 0
+          fi
+          if [ "${RAMA}" = "${PRINCIPAL}" ]; then
+            echo "Branch is the default branch: nothing is deleted."
+            exit 0
+          fi
+          PROYECTO="$(tr '[:upper:]' '[:lower:]' <<<"${PROYECTO}")"
+          api="https://api.vercel.com"
+          hasta=""
+          ids=()
+          while :; do
+            pagina=$(curl -fsS -G "${api}/v7/deployments" \
+              -H "Authorization: Bearer ${VERCEL_TOKEN}" \
+              --data-urlencode "projectId=${PROYECTO}" \
+              --data-urlencode "slug=${EQUIPO}" \
+              --data-urlencode "target=preview" \
+              --data-urlencode "branch=${RAMA}" \
+              --data-urlencode "limit=100" \
+              ${hasta:+--data-urlencode "until=${hasta}"})
+            # Double filter: previews of this branch only, never production.
+            while read -r id; do [ -n "$id" ] && ids+=("$id"); done < <(
+              jq -r --arg rama "${RAMA}" '.deployments[]
+                | select(.target != "production")
+                | select((.meta.githubCommitRef // "") == $rama)
+                | .uid' <<<"${pagina}")
+            hasta=$(jq -r '.pagination.next // empty' <<<"${pagina}")
+            [ -z "${hasta}" ] && break
+          done
+          echo "Previews of ${RAMA} in ${PROYECTO}: ${#ids[@]}"
+          for id in "${ids[@]}"; do
+            curl -fsS -G -X DELETE "${api}/v13/deployments/${id}" \
+              -H "Authorization: Bearer ${VERCEL_TOKEN}" \
+              --data-urlencode "slug=${EQUIPO}" > /dev/null
+            echo "Deleted ${id}"
+          done
