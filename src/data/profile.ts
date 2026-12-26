@@ -128,13 +128,6 @@ export const profiles: Record<Locale, Profile> = {
     languages: ["Español (nativo)", "Inglés (profesional)"],
     otherProjects: [
       {
-        name: "SSAT",
-        summary:
-          "Simulador del portal del SAT para estudiantes de contaduría, con motor de reglas, calculadoras de ISR e IVA y acuses en PDF.",
-        demo: "https://ssat-cuvalles.vercel.app",
-        repo: "https://github.com/edelpinovs/ssat",
-      },
-      {
         name: "MacroBús GDL",
         summary:
           "App iOS para la red SITEUR/Macrobús de Guadalajara, con GPS, alertas de proximidad y notificaciones.",
@@ -211,13 +204,6 @@ export const profiles: Record<Locale, Profile> = {
     ],
     languages: ["Spanish (native)", "English (professional)"],
     otherProjects: [
-      {
-        name: "SSAT",
-        summary:
-          "Simulator of Mexico's SAT tax portal for accounting students, with a rules engine, income tax and VAT calculators and PDF receipts.",
-        demo: "https://ssat-cuvalles.vercel.app",
-        repo: "https://github.com/edelpinovs/ssat",
-      },
       {
         name: "MacroBús GDL",
         summary:
