@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 
 export type Collection = "projects" | "blog" | "notes";
 
-export const projectKinds = ["university", "product", "client", "hobby"] as const;
+export const projectKinds = ["university", "work", "product", "client", "hobby"] as const;
 export type ProjectKind = (typeof projectKinds)[number];
 
 export interface BaseMeta {

@@ -12,7 +12,7 @@ export interface GridItem {
   loop?: string;
 }
 
-/** Project cards with a filter by kind (university, product, client, hobby). */
+/** Project cards with a filter by kind (university, work, product, client, hobby). */
 export function ProjectGrid({
   lang,
   items,
