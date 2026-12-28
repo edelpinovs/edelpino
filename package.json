@@ -2,6 +2,7 @@
   "name": "edelpino",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Proyecto creado desde la plantilla profesional.",
   "engines": {
     "node": ">=22.12"

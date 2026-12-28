@@ -108,3 +108,7 @@ Requiere Node 24 (ver `.nvmrc`; funciona desde 22.12).
 ## Cómo se trabaja
 
 Rama corta → Conventional Commits en español → PR → CI en verde y vista previa de Vercel → fusión con _squash_. Detalle en [CONTRIBUTING.md](CONTRIBUTING.md) y reglas para agentes en [AGENTS.md](AGENTS.md).
+
+## Licencia
+
+Todos los derechos reservados: el código y el contenido (textos, CV, imágenes y videos) no se pueden copiar ni reutilizar sin permiso. Ver [LICENSE](LICENSE).
